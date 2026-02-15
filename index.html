@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teste insertAdjacentHTML</title>
+    <style>
+      * {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      img {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Teste insertAdjacentHTML</h3>
+    <input id="texto" placeholder="Digite algo" />
+    <button onclick="adicionar()">Adicionar</button>
+    <ul id="lista"></ul>
+    <script>
+      function adicionar() {
+        const texto = document.getElementById("texto").value;
+        if (texto === "") {
+          alert("Digite algo");
+          return;
+        }
+        document
+          .getElementById("lista")
+          .insertAdjacentHTML("beforeend", `<li>${texto}</li>`);
+      }
+    </script>
+  </body>
+</html>
